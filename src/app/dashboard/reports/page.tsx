@@ -15,11 +15,6 @@ function formatSeconds(seconds: number): string {
     return `${s}s`;
 }
 
-function escapeHtml(s: string): string {
-    const map: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-    return String(s).replace(/[&<>"']/g, (c) => map[c] ?? c);
-}
-
 export default function ReportsPage() {
     const [startDate, setStartDate] = useState(() => format(subDays(new Date(), 13), 'yyyy-MM-dd'));
     const [endDate, setEndDate] = useState(() => format(new Date(), 'yyyy-MM-dd'));
@@ -78,81 +73,6 @@ export default function ReportsPage() {
         link.click();
         URL.revokeObjectURL(link.href);
     };
-
-    /* Download HTML – commented out for now
-    const downloadHtml = () => {
-        const title = 'Employee Time Report';
-        const period = `${format(new Date(startDate), 'MMM d, yyyy')} – ${format(new Date(endDate), 'MMM d, yyyy')}`;
-        const rowsHtml = reportRows
-            .map((row: any) => {
-                const dateStr = row.date ? format(new Date(row.date), 'MMM d, yyyy') : '—';
-                const totalStr = formatSeconds(row.totalSeconds ?? 0);
-                const projects = row.projects ?? [];
-                const projectsList =
-                    projects.length === 0
-                        ? '<em>—</em>'
-                        : projects
-                              .map((p: any) => `<li>${escapeHtml(p.projectName ?? '—')}: ${formatSeconds(p.seconds ?? 0)}</li>`)
-                              .join('');
-                return `
-          <tr>
-            <td>${escapeHtml(row.employeeName ?? '—')}</td>
-            <td>${escapeHtml(row.email ?? '—')}</td>
-            <td>${dateStr}</td>
-            <td><strong>${totalStr}</strong></td>
-            <td><ul class="project-list">${projectsList}</ul></td>
-          </tr>`;
-            })
-            .join('');
-        const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(title)}</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; margin: 0; padding: 24px; background: #f9fafb; color: #111827; }
-    .container { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden; }
-    h1 { margin: 0 0 4px 0; font-size: 1.5rem; font-weight: 700; color: #111827; }
-    .meta { font-size: 0.875rem; color: #6b7280; margin-bottom: 20px; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e5e7eb; }
-    th { background: #f3f4f6; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
-    tr:hover { background: #f9fafb; }
-    .project-list { margin: 0; padding-left: 20px; }
-    .project-list li { margin: 4px 0; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div style="padding: 24px 24px 0 24px;">
-      <h1>${escapeHtml(title)}</h1>
-      <p class="meta">${escapeHtml(period)} · Generated ${format(new Date(), 'MMM d, yyyy \'at\' HH:mm')}</p>
-    </div>
-    <table>
-      <thead>
-        <tr>
-          <th>Employee</th>
-          <th>Email</th>
-          <th>Date</th>
-          <th>Total time</th>
-          <th>Projects</th>
-        </tr>
-      </thead>
-      <tbody>${rowsHtml}</tbody>
-    </table>
-  </div>
-</body>
-</html>`;
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = `employee-report-${startDate}-to-${endDate}.html`;
-        link.click();
-        URL.revokeObjectURL(link.href);
-    };
-    */
 
     return (
         <div className="px-4 sm:px-6 lg:px-8 py-6">
@@ -217,17 +137,6 @@ export default function ReportsPage() {
                         <ArrowDownTrayIcon className="h-4 w-4 mr-2" />
                         Download CSV
                     </button>
-                    {/* Download HTML – commented out for now
-                    <button
-                        type="button"
-                        onClick={downloadHtml}
-                        disabled={reportRows.length === 0}
-                        className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
-                    >
-                        <ArrowDownTrayIcon className="h-4 w-4 mr-2" />
-                        Download HTML
-                    </button>
-                    */}
                 </div>
             </div>
 

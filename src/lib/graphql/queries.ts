@@ -369,27 +369,6 @@ export const DELETE_TASK_LIST = gql`
   }
 `;
 
-export const GET_TASK = gql`
-  query GetTask($id: String!) {
-    task(id: $id) {
-      id
-      title
-      description
-      note
-      status
-      priority
-      projectId
-      assignedToId
-      startDate
-      dueDate
-      timeSpent
-      estimatedTime
-      createdAt
-      updatedAt
-    }
-  }
-`;
-
 export const GET_TASK_DETAILS = gql`
   query GetTaskDetails($id: String!) {
     task(id: $id) {
@@ -830,23 +809,6 @@ export const GET_EMPLOYEE_DAILY_ACTIVITY = gql`
   }
 `;
 
-export const GET_TIMESHEETS = gql`
-  query GetTimesheets($employeeId: String, $startDate: Date, $endDate: Date) {
-    timesheets(employeeId: $employeeId, startDate: $startDate, endDate: $endDate) {
-      id
-      date
-      checkIn
-      checkOut
-      totalHours
-      status
-      notes
-      employeeId
-      createdAt
-      updatedAt
-    }
-  }
-`;
-
 export const UPDATE_USER = gql`
   mutation UpdateUser($id: String!, $input: UpdateUserInput!) {
     updateUser(id: $id, input: $input) {
@@ -876,15 +838,6 @@ export const DELETE_USER = gql`
   }
 `;
 
-export const REFRESH_TOKEN = gql`
-  mutation RefreshToken($refreshToken: String!) {
-    refreshToken(refreshToken: $refreshToken) {
-      accessToken
-      refreshToken
-    }
-  }
-`;
-
 export const LOGOUT_MUTATION = gql`
   mutation Logout {
     logout
@@ -911,12 +864,6 @@ export const UPDATE_PROJECT = gql`
 export const DELETE_PROJECT = gql`
   mutation DeleteProject($id: String!) {
     deleteProject(id: $id)
-  }
-`;
-
-export const REPORT_ACTIVITY = gql`
-  mutation ReportActivity($type: String!, $metadata: JSON) {
-    reportActivity(type: $type, metadata: $metadata)
   }
 `;
 

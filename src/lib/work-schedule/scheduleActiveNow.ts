@@ -4,9 +4,6 @@ export type WorkScheduleLike = {
     intervals: { startMinutes: number; endMinutes: number }[];
 };
 
-/** @deprecated Use WorkScheduleLike */
-export type WeeklyPlanLike = WorkScheduleLike;
-
 export function isoDayFromLocal(date: Date): number {
     const js = date.getDay();
     return js === 0 ? 7 : js;
@@ -26,6 +23,3 @@ export function isScheduleActiveNow(schedule: WorkScheduleLike, now: Date): bool
         (s) => nowMinutes >= s.startMinutes && nowMinutes < s.endMinutes,
     );
 }
-
-/** @deprecated Use isScheduleActiveNow */
-export const isPlanActiveNow = isScheduleActiveNow;

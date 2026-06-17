@@ -38,9 +38,6 @@ export default function LoginPage() {
             if (data) {
                 const { accessToken, refreshToken, user } = data;
                 setAuth(user, accessToken, refreshToken);
-                if (typeof window !== 'undefined' && (window as any).electron) {
-                    (window as any).electron.saveToken(accessToken);
-                }
                 router.push('/dashboard');
             }
         } catch (err: unknown) {

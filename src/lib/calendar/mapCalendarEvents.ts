@@ -152,14 +152,6 @@ export function mapCalendarEvents(
   return events.sort((a, b) => a.start.getTime() - b.start.getTime());
 }
 
-/** @deprecated Use mapCalendarEvents — project milestones are no longer shown on the calendar. */
-export function mapTaskCalendarEvents(
-  tasks: CalendarTaskLike[],
-  options: CalendarFilterOptions,
-): CrmCalendarEvent[] {
-  return mapCalendarEvents(tasks, options);
-}
-
 export function mapMeetingsToCalendarEvents(
   meetings: CalendarMeetingLike[],
   options: {
